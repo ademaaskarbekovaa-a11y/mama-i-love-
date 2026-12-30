@@ -6,30 +6,33 @@
 <title>Для мамы Гульмиры ❤️</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle at center,#2b091c 0%,#080105 100%);color:#fff;font-family:-apple-system,sans-serif;overflow:hidden;height:100vh;width:100vw;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
-#intro{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle,#330b22,#080105);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+body{background:radial-gradient(circle at center,#2b091c 0%,#080105 100%);color:#fff;font-family:-apple-system,sans-serif;overflow:hidden;height:100vh;width:100vw;user-select:none;-webkit-user-select:none}
+#intro{position:fixed;inset:0;background:radial-gradient(circle,#330b22,#080105);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 h1{font-size:25px;color:#ffb6c1;margin-bottom:12px;text-shadow:0 0 15px rgba(255,105,180,.5)}
 p{font-size:16px;color:#f3d1dc;margin-bottom:30px;line-height:1.5}
 button.start{background:linear-gradient(135deg,#ff4d94,#ff1a75);color:#fff;border:0;padding:16px 36px;font-size:18px;font-weight:700;border-radius:50px;box-shadow:0 0 25px #ff1a75;cursor:pointer;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.top{position:fixed;top:22px;text-align:center;width:100%;pointer-events:none;z-index:20}
+.top{position:fixed;top:24px;left:0;right:0;text-align:center;pointer-events:none;z-index:30;padding:0 12px}
 .top h2{font-size:19px;color:#ffb6c1;text-shadow:0 0 10px rgba(255,105,180,.6)}
 .top span{font-size:13px;color:#e0a9ba}
 
-/* Фото в центре сердца */
-.photo-wrap{position:fixed;width:116px;height:116px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#ff69b4,#ff1a75,#ffb6c1);box-shadow:0 0 30px rgba(255,26,117,.85);z-index:15;pointer-events:none;transform:translateY(14px);animation:heartbeat 2.4s infinite}
+/* Центр экрана для фото и сердца */
+#center-stage{position:fixed;top:52%;left:50%;width:0;height:0;z-index:10}
+
+/* Фото строго в центре сердца */
+.photo-wrap{position:absolute;top:-54px;left:-54px;width:108px;height:108px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#ff69b4,#ff1a75,#ffb6c1);box-shadow:0 0 28px rgba(255,26,117,.9);z-index:15;pointer-events:none;animation:heartbeat 2.4s infinite}
 .photo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-@keyframes heartbeat{0%,100%{transform:translateY(14px) scale(1)}50%{transform:translateY(14px) scale(1.06)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 
 /* Слова вокруг сердца */
-.w{position:absolute;font-size:11px;font-weight:700;color:#ff85b8;text-shadow:0 0 8px #ff1a75;white-space:nowrap;cursor:pointer}
+.w{position:absolute;font-size:10px;font-weight:700;color:#ff85b8;text-shadow:0 0 8px #ff1a75;white-space:nowrap;cursor:pointer;transform-origin:center center}
 
 /* Летающие фоновые сердечки */
 .fh{position:fixed;bottom:-30px;color:#ff4d94;pointer-events:none;z-index:2;animation:fly linear forwards;opacity:.75;text-shadow:0 0 8px #ff1a75}
 @keyframes fly{0%{transform:translateY(0) scale(.8) rotate(0deg);opacity:.85}100%{transform:translateY(-110vh) scale(1.3) rotate(25deg);opacity:0}}
 
-#pop{position:fixed;bottom:68px;background:rgba(45,10,30,.92);border:1px solid #ff69b4;padding:10px 22px;border-radius:18px;text-align:center;display:none;z-index:50;box-shadow:0 0 20px rgba(255,26,117,.4)}
-.hint{position:fixed;bottom:20px;font-size:12px;color:#ffb6c1bb;display:flex;align-items:center;gap:12px;z-index:25}
+#pop{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:rgba(45,10,30,.92);border:1px solid #ff69b4;padding:10px 22px;border-radius:18px;text-align:center;display:none;z-index:50;box-shadow:0 0 20px rgba(255,26,117,.4);white-space:nowrap}
+.hint{position:fixed;bottom:22px;left:0;right:0;justify-content:center;font-size:12px;color:#ffb6c1bb;display:flex;align-items:center;gap:12px;z-index:25}
 #mbtn{background:rgba(255,255,255,.14);border:1px solid #ff69b488;color:#ffb6c1;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer}
 </style>
 </head>
@@ -45,11 +48,12 @@ button.start{background:linear-gradient(135deg,#ff4d94,#ff1a75);color:#fff;borde
   <span>Спасибо, что ты у меня есть</span>
 </div>
 
-<div class="photo-wrap">
-  <img src="mama.jpg" alt="Мама" onerror="this.parentElement.style.display='none'">
+<div id="center-stage">
+  <div class="photo-wrap">
+    <img src="mama.jpg" alt="Мама" onerror="this.parentElement.style.display='none'">
+  </div>
+  <div id="box"></div>
 </div>
-
-<div id="box"></div>
 
 <div id="pop">
   <div id="pt" style="font-size:18px;font-weight:700;color:#ff85b3"></div>
@@ -97,13 +101,13 @@ list.forEach((x)=>{
 
 let a=0;
 function loop(){
-  a+=0.014;const s=Math.min(window.innerWidth,window.innerHeight)/38;
+  a+=0.014;const s=Math.min(window.innerWidth,window.innerHeight)/42;
   els.forEach((d,i)=>{
     const t=i/els.length*6.283;
     const hx=16*Math.pow(Math.sin(t),3);
     const hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
     const x=hx*Math.cos(a),z=hx*Math.sin(a),p=36/(36+z);
-    d.style.transform='translate('+(x*s*p)+'px,'+(hy*s*p+14)+'px) scale('+p+')';
+    d.style.transform='translate(-50%,-50%) translate('+(x*s*p)+'px,'+(hy*s*p)+'px) scale('+p+')';
     d.style.opacity=Math.max(.22,p);
     d.style.zIndex=z<0?20:5;
   });
@@ -111,7 +115,6 @@ function loop(){
 }
 loop();
 
-// Летающие сердечки на фоне
 setInterval(()=>{
   const h=document.createElement('div');
   h.className='fh';
@@ -123,7 +126,6 @@ setInterval(()=>{
   setTimeout(()=>h.remove(),8000);
 },450);
 
-// Мелодия припева "Я тебя люблю"
 let ctx,timer,step=0,muted=false;
 const song=[
   [329.63,0.4,164.81],[392.00,0.4,0],[440.00,0.4,0],[493.88,0.8,0],
