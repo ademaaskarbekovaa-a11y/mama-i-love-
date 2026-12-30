@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для самой лучшей мамы Гульмиры</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0b1c 0%, #3d122d 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            border-radius: 24px;
+            padding: 40px 25px;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 1.5s ease-out;
+        }
+        h1 {
+            font-size: 26px;
+            color: #ffb6c1;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        p {
+            font-size: 18px;
+            color: #f8e1e7;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .love-box {
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 105, 180, 0.15);
+            border-radius: 16px;
+            padding: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .love-box:active {
+            transform: scale(0.96);
+        }
+        .love-phrase {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff69b4;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+            transition: opacity 0.4s ease;
+        }
+        .lang-name {
+            font-size: 13px;
+            color: #d8a7b1;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hint {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 20px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Для самой лучшей мамы Гульмиры ✨</h1>
+        <p>От дочки Адемы.<br>Спасибо, что ты у меня есть! ❤️</p>
+        
+        <div class="love-box" onclick="nextPhrase()">
+            <div class="love-phrase" id="phrase">Я люблю тебя</div>
+            <div class="lang-name" id="lang">Русский</div>
+        </div>
+        
+        <div class="hint">Нажимай на сердечко или слова, чтобы менять язык</div>
+    </div>
+
+    <script>
+        const phrases = [
+            { text: "Я люблю тебя", lang: "Русский" },
+            { text: "Мен сени сүйөм", lang: "Кыргызский" },
+            { text: "I love you", lang: "Английский" },
+            { text: "Мен сені жақсы көремін", lang: "Казахский" },
+            { text: "Men seni sevaman", lang: "Узбекский" },
+            { text: "Je t'aime", lang: "Французский" },
+            { text: "Te amo", lang: "Испанский" },
+            { text: "Ti amo", lang: "Итальянский" },
+            { text: "Ich liebe dich", lang: "Немецкий" },
+            { text: "Seni seviyorum", lang: "Турецкий" },
+            { text: "사랑해 (Saranghae)", lang: "Корейский" },
+            { text: "愛してる (Aishiteru)", lang: "Японский" },
+            { text: "我爱你 (Wǒ ài nǐ)", lang: "Китайский" },
+            { text: "أحبك (Uhibbuka)", lang: "Арабский" },
+            { text: "Σ' αγαπώ (S'agapó)", lang: "Греческий" },
+            { text: "Eu te amo", lang: "Португальский" },
+            { text: "Kocham Cię", lang: "Польский" },
+            { text: "Miluji tě", lang: "Чешский" },
+            { text: "Jag älskar dig", lang: "Шведский" },
+            { text: "Ik hou van jou", lang: "Нидерландский" }
+        ];
+
+        let index = 0;
+        const phraseEl = document.getElementById('phrase');
+        const langEl = document.getElementById('lang');
+
+        function nextPhrase() {
+            phraseEl.style.opacity = 0;
+            setTimeout(() => {
+                index = (index + 1) % phrases.length;
+                phraseEl.textContent = phrases[index].text;
+                langEl.textContent = phrases[index].lang;
+                phraseEl.style.opacity = 1;
+            }, 300);
+        }
+
+        // Автоматическая смена каждые 2.5 секунды
+        setInterval(nextPhrase, 2500);
+    </script>
+</body>
+</html>
