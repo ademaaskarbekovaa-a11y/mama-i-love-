@@ -1,336 +1,70 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Для самой лучшей мамы Гульмиры ❤️</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background: radial-gradient(circle at center, #240818 0%, #090206 100%);
-            color: #fff;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-        #intro {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, #2d0a1e 0%, #090206 100%);
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 25px;
-            text-align: center;
-            transition: opacity 0.8s ease, visibility 0.8s;
-        }
-        #intro.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .intro-title {
-            font-size: 26px;
-            font-weight: 700;
-            color: #ffb6c1;
-            margin-bottom: 14px;
-            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
-            line-height: 1.3;
-        }
-        .intro-sub {
-            font-size: 17px;
-            color: #f3d1dc;
-            margin-bottom: 35px;
-            line-height: 1.5;
-            max-width: 340px;
-        }
-        .start-btn {
-            background: linear-gradient(135deg, #ff4d94 0%, #ff1a75 100%);
-            color: white;
-            border: none;
-            padding: 16px 36px;
-            font-size: 18px;
-            font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 0 25px rgba(255, 26, 117, 0.6);
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
-        }
-        .header {
-            position: absolute;
-            top: 24px;
-            width: 100%;
-            text-align: center;
-            padding: 0 16px;
-            z-index: 10;
-            pointer-events: none;
-        }
-        .header h1 {
-            font-size: 20px;
-            color: #ffb6c1;
-            text-shadow: 0 0 12px rgba(255, 105, 180, 0.6);
-            margin-bottom: 4px;
-        }
-        .header p {
-            font-size: 14px;
-            color: #e0a9ba;
-        }
-        #scene {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .word {
-            position: absolute;
-            font-size: 13px;
-            font-weight: 600;
-            color: #ff7eb3;
-            text-shadow: 0 0 8px rgba(255, 105, 180, 0.8);
-            white-space: nowrap;
-            cursor: pointer;
-            transition: color 0.3s, transform 0.2s;
-            padding: 4px;
-        }
-        .word:hover, .word.active {
-            color: #ffffff;
-            text-shadow: 0 0 15px #ff1a75, 0 0 25px #ff69b4;
-            z-index: 20;
-        }
-        #popup {
-            position: fixed;
-            bottom: 75px;
-            background: rgba(45, 10, 30, 0.85);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 105, 180, 0.4);
-            padding: 12px 24px;
-            border-radius: 20px;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(15px);
-            transition: all 0.3s ease;
-            pointer-events: none;
-            z-index: 30;
-        }
-        #popup.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        #popup-phrase {
-            font-size: 20px;
-            font-weight: bold;
-            color: #ff85b3;
-        }
-        #popup-lang {
-            font-size: 12px;
-            color: #d8a7b1;
-            margin-top: 2px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .footer-hint {
-            position: absolute;
-            bottom: 22px;
-            font-size: 12px;
-            color: rgba(255, 182, 193, 0.55);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            z-index: 15;
-        }
-        #sound-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 182, 193, 0.3);
-            color: #ffb6c1;
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 12px;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Для мамы Гульмиры ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle,#240818,#090206);color:#fff;font-family:sans-serif;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center;user-select:none}
+#intro{position:fixed;inset:0;background:radial-gradient(circle,#2d0a1e,#090206);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;transition:.7s}
+#intro.hide{opacity:0;pointer-events:none}
+h1{font-size:24px;color:#ffb6c1;margin-bottom:12px}
+p{font-size:16px;color:#f3d1dc;margin-bottom:30px;line-height:1.4}
+button{background:linear-gradient(135deg,#ff4d94,#ff1a75);color:#fff;border:0;padding:15px 32px;font-size:17px;font-weight:700;border-radius:50px;box-shadow:0 0 20px #ff1a75}
+.top{position:fixed;top:20px;text-align:center;width:100%;pointer-events:none}
+.top h2{font-size:18px;color:#ffb6c1}
+.top span{font-size:13px;color:#e0a9ba}
+.w{position:absolute;font-size:12px;font-weight:700;color:#ff7eb3;text-shadow:0 0 8px #ff69b4;white-space:nowrap;cursor:pointer}
+#pop{position:fixed;bottom:65px;background:rgba(45,10,30,.9);border:1px solid #ff69b4;padding:10px 20px;border-radius:16px;text-align:center;opacity:0;transition:.3s;pointer-events:none}
+#pop.on{opacity:1}
+.hint{position:fixed;bottom:20px;font-size:12px;color:#ffb6c188}
+</style>
 </head>
 <body>
-
-    <div id="intro">
-        <div class="intro-title">Для самой лучшей мамы Гульмиры ✨</div>
-        <div class="intro-sub">От дочки Адемы.<br>Спасибо, что ты у меня есть! ❤️</div>
-        <button class="start-btn" id="open-btn">Открыть признание 🎵</button>
-    </div>
-
-    <div class="header">
-        <h1>Маме Гульмире от дочки Адемы ❤️</h1>
-        <p>Спасибо, что ты у меня есть</p>
-    </div>
-
-    <div id="scene"></div>
-
-    <div id="popup">
-        <div id="popup-phrase">Я люблю тебя</div>
-        <div id="popup-lang">Русский</div>
-    </div>
-
-    <div class="footer-hint">
-        <span>Коснись любого слова</span>
-        <button id="sound-btn">🔊 Звук вкл</button>
-    </div>
-
-    <script>
-        const phrases = [
-            { text: "Я люблю тебя", lang: "Русский" },
-            { text: "Мен сени сүйөм", lang: "Кыргызский" },
-            { text: "I love you", lang: "Английский" },
-            { text: "Мен сені жақсы көремін", lang: "Казахский" },
-            { text: "Men seni sevaman", lang: "Узбекский" },
-            { text: "Je t'aime", lang: "Французский" },
-            { text: "Te amo", lang: "Испанский" },
-            { text: "Ti amo", lang: "Итальянский" },
-            { text: "Ich liebe dich", lang: "Немецкий" },
-            { text: "Seni seviyorum", lang: "Турецкий" },
-            { text: "사랑해", lang: "Корейский" },
-            { text: "愛してる", lang: "Японский" },
-            { text: "我爱你", lang: "Китайский" },
-            { text: "أحبك", lang: "Арабский" },
-            { text: "Σ' αγαπώ", lang: "Греческий" },
-            { text: "Eu te amo", lang: "Португальский" },
-            { text: "Kocham Cię", lang: "Польский" },
-            { text: "Miluji tě", lang: "Чешский" },
-            { text: "Jag älskar dig", lang: "Шведский" },
-            { text: "Ik hou van jou", lang: "Нидерландский" },
-            { text: "Te iubesc", lang: "Румынский" },
-            { text: "Szeretlek", lang: "Венгерский" },
-            { text: "Обичам те", lang: "Болгарский" },
-            { text: "Volim te", lang: "Сербский" },
-            { text: "Люблю тебя", lang: "Белорусский" },
-            { text: "Я тебе кохаю", lang: "Украинский" },
-            { text: "მიყვარხარ", lang: "Грузинский" },
-            { text: "Ես քեզ սիրում եմ", lang: "Армянский" },
-            { text: "Mən səni sevirəm", lang: "Азербайджанский" },
-            { text: "Ман туро дӯст медорам", lang: "Таджикский" },
-            { text: "Я тебя люблю", lang: "Татарский" },
-            { text: "Minä rakastan sinua", lang: "Финский" },
-            { text: "Jeg elsker deg", lang: "Норвежский" },
-            { text: "Jeg elsker dig", lang: "Датский" },
-            { text: "Ég elska þig", lang: "Исландский" },
-            { text: "Ma armastan sind", lang: "Эстонский" },
-            { text: "Es tevi mīlu", lang: "Латышский" },
-            { text: "Aš tave myliu", lang: "Литовский" },
-            { text: "Mahal kita", lang: "Филиппинский" },
-            { text: "Aku cinta kamu", lang: "Индонезийский" }
-        ];
-
-        const scene = document.getElementById('scene');
-        const popup = document.getElementById('popup');
-        const popupPhrase = document.getElementById('popup-phrase');
-        const popupLang = document.getElementById('popup-lang');
-        const elements = [];
-        let popupTimeout;
-
-        phrases.forEach((item, i) => {
-            const el = document.createElement('div');
-            el.className = 'word';
-            el.textContent = item.text;
-            el.addEventListener('click', () => {
-                playNote(523.25 + (i % 8) * 60, 0.4);
-                popupPhrase.textContent = item.text;
-                popupLang.textContent = item.lang;
-                popup.classList.add('show');
-                clearTimeout(popupTimeout);
-                popupTimeout = setTimeout(() => popup.classList.remove('show'), 2500);
-            });
-            scene.appendChild(el);
-            elements.push({ el, index: i });
-        });
-
-        let angle = 0;
-        function animate() {
-            angle += 0.012;
-            const scaleBase = Math.min(window.innerWidth, window.innerHeight) / 42;
-
-            elements.forEach((item) => {
-                const t = (item.index / phrases.length) * Math.PI * 2;
-                const hx = 16 * Math.pow(Math.sin(t), 3);
-                const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-                const x3d = hx * Math.cos(angle);
-                const z3d = hx * Math.sin(angle);
-                const perspective = 35 / (35 + z3d);
-
-                const screenX = x3d * scaleBase * perspective;
-                const screenY = hy * scaleBase * perspective + 15;
-
-                item.el.style.transform = `translate3d(${screenX}px, ${screenY}px, 0) scale(${perspective})`;
-                item.el.style.opacity = Math.max(0.25, Math.min(1, perspective * 0.95));
-item.el.style.zIndex = Math.round(perspective * 10);
+<div id="intro">
+  <h1>Для самой лучшей мамы Гульмиры ✨</h1>
+  <p>От дочки Адемы.<br>Спасибо, что ты у меня есть! ❤️</p>
+  <button id="btn">Открыть признание 🎵</button>
+</div>
+<div class="top"><h2>Маме Гульмире от дочки Адемы ❤️</h2><span>Спасибо, что ты у меня есть</span></div>
+<div id="box"></div>
+<div id="pop"><div id="pt" style="font-size:18px;font-weight:700;color:#ff85b3"></div><div id="pl" style="font-size:11px;color:#d8a7b1"></div></div>
+<div class="hint">Коснись любого слова</div>
+<script>
+const list=[["Я люблю тебя","Русский"],["Мен сени сүйөм","Кыргызский"],["I love you","Английский"],["Мен сені жақсы көремін","Казахский"],["Men seni sevaman","Узбекский"],["Je t'aime","Французский"],["Te amo","Испанский"],["Ti amo","Итальянский"],["Ich liebe dich","Немецкий"],["Seni seviyorum","Турецкий"],["사랑해","Корейский"],["愛してる","Японский"],["我爱你","Китайский"],["أحبك","Арабский"],["Eu te amo","Португальский"],["Kocham Cię","Польский"],["Miluji tě","Чешский"],["Jag älskar dig","Шведский"],["Ik hou van jou","Нидерландский"],["Te iubesc","Румынский"],["Szeretlek","Венгерский"],["Обичам те","Болгарский"],["Volim te","Сербский"],["Я тебе кохаю","Украинский"],["მიყვარხარ","Грузинский"],["Ես քեզ սիրում եմ","Армянский"],["Mən səni sevirəm","Азербайджанский"],["Ман туро дӯст медорам","Таджикский"],["Я тебя люблю","Татарский"],["Minä rakastan sinua","Финский"]];
+const box=document.getElementById('box'),pop=document.getElementById('pop'),els=[];
+list.forEach((x,i)=>{
+  const d=document.createElement('div');d.className='w';d.textContent=x[0];
+  d.onclick=()=>{tone(520+(i%8)*55,.4);document.getElementById('pt').textContent=x[0];document.getElementById('pl').textContent=x[1];pop.classList.add('on');setTimeout(()=>pop.classList.remove('on'),2000)};
+  box.appendChild(d);els.push(d);
 });
-requestAnimationFrame(animate);
+let a=0;
+function loop(){
+  a+=0.015;const s=Math.min(innerWidth,innerHeight)/40;
+  els.forEach((d,i)=>{
+    const t=i/els.length*6.283,hx=16*Math.pow(Math.sin(t),3),hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+    const x=hx*Math.cos(a),z=hx*Math.sin(a),p=35/(35+z);
+    d.style.transform=`translate(${x*s*p}px,${hy*s*p+15}px) scale(${p})`;
+    d.style.opacity=Math.max(.25,p);
+  });
+  requestAnimationFrame(loop);
 }
-animate();
-let audioCtx = null;
-let isPlaying = false;
-let musicInterval = null;
-const melody = [
-392.00, 493.88, 587.33, 493.88,
-329.63, 493.88, 587.33, 493.88,
-261.63, 392.00, 493.88, 587.33,
-293.66, 440.00, 587.33, 659.25
-];
-let noteIdx = 0;
-function playNote(freq, duration = 1.2) {
-if (!audioCtx || !isPlaying) return;
-const osc = audioCtx.createOscillator();
-const gain = audioCtx.createGain();
-osc.type = 'sine';
-osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 0.08);
-gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-osc.connect(gain);
-gain.connect(audioCtx.destination);
-osc.start();
-osc.stop(audioCtx.currentTime + duration);
+loop();
+let ctx,idx=0;const notes=[392,493.88,587.33,493.88,329.63,493.88,587.33,493.88,261.63,392,493.88,587.33,293.66,440,587.33,659.25];
+function tone(f,dur=1.1){
+  if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.value=f;g.gain.setValueAtTime(.001,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.05);
+  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+dur);
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur);
 }
-function startExperience() {
-document.getElementById('intro').classList.add('hidden');
-try {
-const AudioContext = window.AudioContext || window.webkitAudioContext;
-audioCtx = new AudioContext();
-if (audioCtx.state === 'suspended') {
-audioCtx.resume();
-}
-isPlaying = true;
-playNote(melody[0], 1.5);
-noteIdx = 1;
-if (!musicInterval) {
-musicInterval = setInterval(() => {
-if (isPlaying) {
-playNote(melody[noteIdx % melody.length], 1.4);
-noteIdx++;
-}
-}, 650);
-}
-} catch (e) {}
-}
-document.getElementById('open-btn').addEventListener('click', startExperience);
-document.getElementById('sound-btn').addEventListener('click', () => {
-const btn = document.getElementById('sound-btn');
-if (!audioCtx) {
-startExperience();
-return;
-}
-isPlaying = !isPlaying;
-btn.textContent = isPlaying ? '🔊 Звук вкл' : '🔇 Звук выкл';
-});
+document.getElementById('btn').onclick=()=>{
+  document.getElementById('intro').classList.add('hide');
+  ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();
+  tone(notes[0],1.3);idx=1;
+  setInterval(()=>{tone(notes[idx++%notes.length],1.2)},600);
+};
+</script>
+</body>
+</html>
