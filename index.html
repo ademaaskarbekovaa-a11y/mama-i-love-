@@ -20,8 +20,6 @@
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
-
-        /* Экран приветствия */
         #intro {
             position: fixed;
             inset: 0;
@@ -71,8 +69,6 @@
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.06); }
         }
-
-        /* Основной экран с сердцем */
         .header {
             position: absolute;
             top: 24px;
@@ -92,7 +88,6 @@
             font-size: 14px;
             color: #e0a9ba;
         }
-
         #scene {
             position: relative;
             width: 100vw;
@@ -117,8 +112,6 @@
             text-shadow: 0 0 15px #ff1a75, 0 0 25px #ff69b4;
             z-index: 20;
         }
-
-        /* Всплывающее окно при нажатии на слово */
         #popup {
             position: fixed;
             bottom: 75px;
@@ -150,7 +143,6 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
         .footer-hint {
             position: absolute;
             bottom: 22px;
@@ -177,7 +169,7 @@
     <div id="intro">
         <div class="intro-title">Для самой лучшей мамы Гульмиры ✨</div>
         <div class="intro-sub">От дочки Адемы.<br>Спасибо, что ты у меня есть! ❤️</div>
-        <button class="start-btn" onclick="startExperience()">Открыть признание 🎵</button>
+        <button class="start-btn" id="open-btn">Открыть признание 🎵</button>
     </div>
 
     <div class="header">
@@ -194,7 +186,7 @@
 
     <div class="footer-hint">
         <span>Коснись любого слова</span>
-        <button id="sound-btn" onclick="toggleSound()">🔊 Звук вкл</button>
+        <button id="sound-btn">🔊 Звук вкл</button>
     </div>
 
     <script>
@@ -248,24 +240,22 @@
         const elements = [];
         let popupTimeout;
 
-        // Создаём 40 слов по контуру сердца
         phrases.forEach((item, i) => {
             const el = document.createElement('div');
             el.className = 'word';
             el.textContent = item.text;
-            el.onclick = () => {
+            el.addEventListener('click', () => {
                 playNote(523.25 + (i % 8) * 60, 0.4);
                 popupPhrase.textContent = item.text;
                 popupLang.textContent = item.lang;
                 popup.classList.add('show');
                 clearTimeout(popupTimeout);
                 popupTimeout = setTimeout(() => popup.classList.remove('show'), 2500);
-            };
+            });
             scene.appendChild(el);
             elements.push({ el, index: i });
         });
 
-        // Анимация вращения сердца в 3D
         let angle = 0;
         function animate() {
             angle += 0.012;
@@ -273,34 +263,30 @@
 
             elements.forEach((item) => {
                 const t = (item.index / phrases.length) * Math.PI * 2;
-                // Формула сердца
                 const hx = 16 * Math.pow(Math.sin(t), 3);
                 const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-
-                // Вращение вокруг вертикальной оси Y
                 const x3d = hx * Math.cos(angle);
                 const z3d = hx * Math.sin(angle);
-
                 const perspective = 35 / (35 + z3d);
-const screenX = x3d * scaleBase * perspective;
-const screenY = hy * scaleBase * perspective + 15;
-item.el.style.transform = translate3d(${screenX}px, ${screenY}px, 0) scale(${perspective});
-item.el.style.opacity = Math.max(0.25, Math.min(1, perspective * 0.95));
+
+                const screenX = x3d * scaleBase * perspective;
+                const screenY = hy * scaleBase * perspective + 15;
+
+                item.el.style.transform = `translate3d(${screenX}px, ${screenY}px, 0) scale(${perspective})`;
+                item.el.style.opacity = Math.max(0.25, Math.min(1, perspective * 0.95));
 item.el.style.zIndex = Math.round(perspective * 10);
 });
 requestAnimationFrame(animate);
 }
 animate();
-// Генератор нежной фортепианной мелодии (Web Audio API)
 let audioCtx = null;
 let isPlaying = false;
 let musicInterval = null;
-// Ноты нежной колыбельной/романтической мелодии
 const melody = [
-392.00, 493.88, 587.33, 493.88, // G4 B4 D5 B4
-329.63, 493.88, 587.33, 493.88, // E4 B4 D5 B4
-261.63, 392.00, 493.88, 587.33, // C4 G4 B4 D5
-293.66, 440.00, 587.33, 659.25  // D4 A4 D5 E5
+392.00, 493.88, 587.33, 493.88,
+329.63, 493.88, 587.33, 493.88,
+261.63, 392.00, 493.88, 587.33,
+293.66, 440.00, 587.33, 659.25
 ];
 let noteIdx = 0;
 function playNote(freq, duration = 1.2) {
@@ -319,10 +305,16 @@ osc.stop(audioCtx.currentTime + duration);
 }
 function startExperience() {
 document.getElementById('intro').classList.add('hidden');
-audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+try {
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+audioCtx = new AudioContext();
+if (audioCtx.state === 'suspended') {
+audioCtx.resume();
+}
 isPlaying = true;
 playNote(melody[0], 1.5);
 noteIdx = 1;
+if (!musicInterval) {
 musicInterval = setInterval(() => {
 if (isPlaying) {
 playNote(melody[noteIdx % melody.length], 1.4);
@@ -330,7 +322,10 @@ noteIdx++;
 }
 }, 650);
 }
-function toggleSound() {
+} catch (e) {}
+}
+document.getElementById('open-btn').addEventListener('click', startExperience);
+document.getElementById('sound-btn').addEventListener('click', () => {
 const btn = document.getElementById('sound-btn');
 if (!audioCtx) {
 startExperience();
@@ -338,5 +333,4 @@ return;
 }
 isPlaying = !isPlaying;
 btn.textContent = isPlaying ? '🔊 Звук вкл' : '🔇 Звук выкл';
-}
-                
+});
