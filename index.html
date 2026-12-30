@@ -10,31 +10,33 @@ body{background:radial-gradient(circle,#240818,#090206);color:#fff;font-family:-
 #intro{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle,#2d0a1e,#090206);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
 h1{font-size:24px;color:#ffb6c1;margin-bottom:12px}
 p{font-size:16px;color:#f3d1dc;margin-bottom:30px;line-height:1.4}
-button{background:linear-gradient(135deg,#ff4d94,#ff1a75);color:#fff;border:0;padding:16px 34px;font-size:18px;font-weight:700;border-radius:50px;box-shadow:0 0 25px #ff1a75;cursor:pointer}
+button.start{background:linear-gradient(135deg,#ff4d94,#ff1a75);color:#fff;border:0;padding:16px 34px;font-size:18px;font-weight:700;border-radius:50px;box-shadow:0 0 25px #ff1a75;cursor:pointer}
 .top{position:fixed;top:24px;text-align:center;width:100%;pointer-events:none;z-index:10}
 .top h2{font-size:18px;color:#ffb6c1}
 .top span{font-size:13px;color:#e0a9ba}
 .w{position:absolute;font-size:12px;font-weight:700;color:#ff7eb3;text-shadow:0 0 8px #ff69b4;white-space:nowrap;cursor:pointer}
 #pop{position:fixed;bottom:65px;background:rgba(45,10,30,.92);border:1px solid #ff69b4;padding:10px 20px;border-radius:16px;text-align:center;display:none;z-index:50}
-.hint{position:fixed;bottom:20px;font-size:12px;color:#ffb6c188}
+.hint{position:fixed;bottom:20px;font-size:12px;color:#ffb6c1aa;display:flex;align-items:center;gap:12px;z-index:20}
+#mbtn{background:rgba(255,255,255,.12);border:1px solid #ff69b488;color:#ffb6c1;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="intro">
   <h1>Для самой лучшей мамы Гульмиры ✨</h1>
   <p>От дочки Адемы.<br>Спасибо, что ты у меня есть! ❤️</p>
-  <button onclick="go()">Открыть признание ❤️</button>
+  <button class="start" onclick="go()">Открыть признание 🎵</button>
 </div>
 <div class="top"><h2>Маме Гульмире от дочки Адемы ❤️</h2><span>Спасибо, что ты у меня есть</span></div>
 <div id="box"></div>
 <div id="pop"><div id="pt" style="font-size:18px;font-weight:700;color:#ff85b3"></div><div id="pl" style="font-size:11px;color:#d8a7b1"></div></div>
-<div class="hint">Коснись любого слова</div>
+<div class="hint"><span>Коснись любого слова</span><button id="mbtn" onclick="tog()">🔊 Звук</button></div>
+<audio id="bgm" loop preload="auto" playsinline src="https://pixabay.com"></audio>
 <script>
 const list=[["Я люблю тебя","Русский"],["Мен сени сүйөм","Кыргызский"],["I love you","Английский"],["Мен сені жақсы көремін","Казахский"],["Men seni sevaman","Узбекский"],["Je t'aime","Французский"],["Te amo","Испанский"],["Ti amo","Итальянский"],["Ich liebe dich","Немецкий"],["Seni seviyorum","Турецкий"],["사랑해","Корейский"],["愛してる","Японский"],["我爱你","Китайский"],["أحبك","Арабский"],["Eu te amo","Португальский"],["Kocham Cię","Польский"],["Miluji tě","Чешский"],["Jag älskar dig","Шведский"],["Ik hou van jou","Нидерландский"],["Te iubesc","Румынский"],["Szeretlek","Венгерский"],["Обичам те","Болгарский"],["Volim te","Сербский"],["Я тебе кохаю","Украинский"],["მიყვარხარ","Грузинский"],["Ես քեզ սիրում եմ","Армянский"],["Mən səni sevirəm","Азербайджанский"],["Ман туро дӯст медорам","Таджикский"],["Я тебя люблю","Татарский"],["Minä rakastan sinua","Финский"]];
-const box=document.getElementById('box'),pop=document.getElementById('pop'),els=[];
-list.forEach((x,i)=>{
+const box=document.getElementById('box'),pop=document.getElementById('pop'),bgm=document.getElementById('bgm'),els=[];
+list.forEach((x)=>{
   const d=document.createElement('div');d.className='w';d.textContent=x[0];
-  d.onclick=()=>{tone(520+(i%8)*55,.4);document.getElementById('pt').textContent=x[0];document.getElementById('pl').textContent=x[1];pop.style.display='block';setTimeout(()=>pop.style.display='none',2000)};
+  d.onclick=()=>{document.getElementById('pt').textContent=x[0];document.getElementById('pl').textContent=x[1];pop.style.display='block';setTimeout(()=>pop.style.display='none',2000)};
   box.appendChild(d);els.push(d);
 });
 let a=0;
@@ -49,13 +51,14 @@ function loop(){
   requestAnimationFrame(loop);
 }
 loop();
-let ctx,idx=0;const notes=[392,493.88,587.33,493.88,329.63,493.88,587.33,493.88,261.63,392,493.88,587.33,293.66,440,587.33,659.25];
-function tone(f,dur){
-  try{if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+(dur||1.1));o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(dur||1.1));}catch(e){}
-}
 function go(){
   document.getElementById('intro').style.display='none';
-  try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();ctx.resume();tone(notes[0],1.3);idx=1;setInterval(()=>{tone(notes[idx++%notes.length],1.2)},600);}catch(e){}
+  bgm.volume=0.7;
+  bgm.play().catch(()=>{});
+}
+function tog(){
+  if(bgm.paused){bgm.play();document.getElementById('mbtn').textContent='🔊 Звук';}
+  else{bgm.pause();document.getElementById('mbtn').textContent='🔇 Без звука';}
 }
 </script>
 </body>
