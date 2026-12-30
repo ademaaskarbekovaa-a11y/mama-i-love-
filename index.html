@@ -2,97 +2,199 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Для самой лучшей мамы Гульмиры</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для самой лучшей мамы Гульмиры ❤️</title>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
+            background: radial-gradient(circle at center, #240818 0%, #090206 100%);
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #1a0b1c 0%, #3d122d 100%);
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            justify-content: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Экран приветствия */
+        #intro {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #2d0a1e 0%, #090206 100%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
             text-align: center;
-            overflow: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s;
         }
-        .card {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 182, 193, 0.3);
-            border-radius: 24px;
-            padding: 40px 25px;
-            max-width: 500px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            animation: fadeIn 1.5s ease-out;
+        #intro.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
-        h1 {
+        .intro-title {
             font-size: 26px;
+            font-weight: 700;
             color: #ffb6c1;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
             line-height: 1.3;
         }
-        p {
+        .intro-sub {
+            font-size: 17px;
+            color: #f3d1dc;
+            margin-bottom: 35px;
+            line-height: 1.5;
+            max-width: 340px;
+        }
+        .start-btn {
+            background: linear-gradient(135deg, #ff4d94 0%, #ff1a75 100%);
+            color: white;
+            border: none;
+            padding: 16px 36px;
             font-size: 18px;
-            color: #f8e1e7;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-        .love-box {
-            min-height: 80px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: rgba(255, 105, 180, 0.15);
-            border-radius: 16px;
-            padding: 15px;
+            font-weight: 600;
+            border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.2s;
+            box-shadow: 0 0 25px rgba(255, 26, 117, 0.6);
+            animation: pulse 2s infinite;
         }
-        .love-box:active {
-            transform: scale(0.96);
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
         }
-        .love-phrase {
-            font-size: 28px;
-            font-weight: bold;
-            color: #ff69b4;
-            text-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
-            transition: opacity 0.4s ease;
+
+        /* Основной экран с сердцем */
+        .header {
+            position: absolute;
+            top: 24px;
+            width: 100%;
+            text-align: center;
+            padding: 0 16px;
+            z-index: 10;
+            pointer-events: none;
         }
-        .lang-name {
+        .header h1 {
+            font-size: 20px;
+            color: #ffb6c1;
+            text-shadow: 0 0 12px rgba(255, 105, 180, 0.6);
+            margin-bottom: 4px;
+        }
+        .header p {
+            font-size: 14px;
+            color: #e0a9ba;
+        }
+
+        #scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .word {
+            position: absolute;
             font-size: 13px;
+            font-weight: 600;
+            color: #ff7eb3;
+            text-shadow: 0 0 8px rgba(255, 105, 180, 0.8);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.2s;
+            padding: 4px;
+        }
+        .word:hover, .word.active {
+            color: #ffffff;
+            text-shadow: 0 0 15px #ff1a75, 0 0 25px #ff69b4;
+            z-index: 20;
+        }
+
+        /* Всплывающее окно при нажатии на слово */
+        #popup {
+            position: fixed;
+            bottom: 75px;
+            background: rgba(45, 10, 30, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 105, 180, 0.4);
+            padding: 12px 24px;
+            border-radius: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 30;
+        }
+        #popup.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #popup-phrase {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff85b3;
+        }
+        #popup-lang {
+            font-size: 12px;
             color: #d8a7b1;
-            margin-top: 6px;
+            margin-top: 2px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-        .hint {
+
+        .footer-hint {
+            position: absolute;
+            bottom: 22px;
             font-size: 12px;
-            color: rgba(255, 255, 255, 0.5);
-            margin-top: 20px;
+            color: rgba(255, 182, 193, 0.55);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 15;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        #sound-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            color: #ffb6c1;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <h1>Для самой лучшей мамы Гульмиры ✨</h1>
-        <p>От дочки Адемы.<br>Спасибо, что ты у меня есть! ❤️</p>
-        
-        <div class="love-box" onclick="nextPhrase()">
-            <div class="love-phrase" id="phrase">Я люблю тебя</div>
-            <div class="lang-name" id="lang">Русский</div>
-        </div>
-        
-        <div class="hint">Нажимай на сердечко или слова, чтобы менять язык</div>
+    <div id="intro">
+        <div class="intro-title">Для самой лучшей мамы Гульмиры ✨</div>
+        <div class="intro-sub">От дочки Адемы.<br>Спасибо, что ты у меня есть! ❤️</div>
+        <button class="start-btn" onclick="startExperience()">Открыть признание 🎵</button>
+    </div>
+
+    <div class="header">
+        <h1>Маме Гульмире от дочки Адемы ❤️</h1>
+        <p>Спасибо, что ты у меня есть</p>
+    </div>
+
+    <div id="scene"></div>
+
+    <div id="popup">
+        <div id="popup-phrase">Я люблю тебя</div>
+        <div id="popup-lang">Русский</div>
+    </div>
+
+    <div class="footer-hint">
+        <span>Коснись любого слова</span>
+        <button id="sound-btn" onclick="toggleSound()">🔊 Звук вкл</button>
     </div>
 
     <script>
@@ -107,34 +209,76 @@
             { text: "Ti amo", lang: "Итальянский" },
             { text: "Ich liebe dich", lang: "Немецкий" },
             { text: "Seni seviyorum", lang: "Турецкий" },
-            { text: "사랑해 (Saranghae)", lang: "Корейский" },
-            { text: "愛してる (Aishiteru)", lang: "Японский" },
-            { text: "我爱你 (Wǒ ài nǐ)", lang: "Китайский" },
-            { text: "أحبك (Uhibbuka)", lang: "Арабский" },
-            { text: "Σ' αγαπώ (S'agapó)", lang: "Греческий" },
+            { text: "사랑해", lang: "Корейский" },
+            { text: "愛してる", lang: "Японский" },
+            { text: "我爱你", lang: "Китайский" },
+            { text: "أحبك", lang: "Арабский" },
+            { text: "Σ' αγαπώ", lang: "Греческий" },
             { text: "Eu te amo", lang: "Португальский" },
             { text: "Kocham Cię", lang: "Польский" },
             { text: "Miluji tě", lang: "Чешский" },
             { text: "Jag älskar dig", lang: "Шведский" },
-            { text: "Ik hou van jou", lang: "Нидерландский" }
+            { text: "Ik hou van jou", lang: "Нидерландский" },
+            { text: "Te iubesc", lang: "Румынский" },
+            { text: "Szeretlek", lang: "Венгерский" },
+            { text: "Обичам те", lang: "Болгарский" },
+            { text: "Volim te", lang: "Сербский" },
+            { text: "Люблю тебя", lang: "Белорусский" },
+            { text: "Я тебе кохаю", lang: "Украинский" },
+            { text: "მიყვარხარ", lang: "Грузинский" },
+            { text: "Ես քեզ սիրում եմ", lang: "Армянский" },
+            { text: "Mən səni sevirəm", lang: "Азербайджанский" },
+            { text: "Ман туро дӯст медорам", lang: "Таджикский" },
+            { text: "Я тебя люблю", lang: "Татарский" },
+            { text: "Minä rakastan sinua", lang: "Финский" },
+            { text: "Jeg elsker deg", lang: "Норвежский" },
+            { text: "Jeg elsker dig", lang: "Датский" },
+            { text: "Ég elska þig", lang: "Исландский" },
+            { text: "Ma armastan sind", lang: "Эстонский" },
+            { text: "Es tevi mīlu", lang: "Латышский" },
+            { text: "Aš tave myliu", lang: "Литовский" },
+            { text: "Mahal kita", lang: "Филиппинский" },
+            { text: "Aku cinta kamu", lang: "Индонезийский" }
         ];
 
-        let index = 0;
-        const phraseEl = document.getElementById('phrase');
-        const langEl = document.getElementById('lang');
+        const scene = document.getElementById('scene');
+        const popup = document.getElementById('popup');
+        const popupPhrase = document.getElementById('popup-phrase');
+        const popupLang = document.getElementById('popup-lang');
+        const elements = [];
+        let popupTimeout;
 
-        function nextPhrase() {
-            phraseEl.style.opacity = 0;
-            setTimeout(() => {
-                index = (index + 1) % phrases.length;
-                phraseEl.textContent = phrases[index].text;
-                langEl.textContent = phrases[index].lang;
-                phraseEl.style.opacity = 1;
-            }, 300);
-        }
+        // Создаём 40 слов по контуру сердца
+        phrases.forEach((item, i) => {
+            const el = document.createElement('div');
+            el.className = 'word';
+            el.textContent = item.text;
+            el.onclick = () => {
+                playNote(523.25 + (i % 8) * 60, 0.4);
+                popupPhrase.textContent = item.text;
+                popupLang.textContent = item.lang;
+                popup.classList.add('show');
+                clearTimeout(popupTimeout);
+                popupTimeout = setTimeout(() => popup.classList.remove('show'), 2500);
+            };
+            scene.appendChild(el);
+            elements.push({ el, index: i });
+        });
 
-        // Автоматическая смена каждые 2.5 секунды
-        setInterval(nextPhrase, 2500);
-    </script>
-</body>
-</html>
+        // Анимация вращения сердца в 3D
+        let angle = 0;
+        function animate() {
+            angle += 0.012;
+            const scaleBase = Math.min(window.innerWidth, window.innerHeight) / 42;
+
+            elements.forEach((item) => {
+                const t = (item.index / phrases.length) * Math.PI * 2;
+                // Формула сердца
+                const hx = 16 * Math.pow(Math.sin(t), 3);
+                const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+                // Вращение вокруг вертикальной оси Y
+                const x3d = hx * Math.cos(angle);
+                const z3d = hx * Math.sin(angle);
+
+                const perspective = 35 / (35 + z3d);
