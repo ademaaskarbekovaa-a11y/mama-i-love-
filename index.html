@@ -6,59 +6,174 @@
 <title>Для мамы Гульмиры ❤️</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle,#240818,#090206);color:#fff;font-family:-apple-system,sans-serif;overflow:hidden;height:100vh;width:100vw;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
-#intro{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle,#2d0a1e,#090206);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-h1{font-size:24px;color:#ffb6c1;margin-bottom:12px}
-p{font-size:16px;color:#f3d1dc;margin-bottom:30px;line-height:1.4}
-button.start{background:linear-gradient(135deg,#ff4d94,#ff1a75);color:#fff;border:0;padding:16px 34px;font-size:18px;font-weight:700;border-radius:50px;box-shadow:0 0 25px #ff1a75;cursor:pointer}
-.top{position:fixed;top:24px;text-align:center;width:100%;pointer-events:none;z-index:10}
-.top h2{font-size:18px;color:#ffb6c1}
+body{background:radial-gradient(circle at center,#2b091c 0%,#080105 100%);color:#fff;font-family:-apple-system,sans-serif;overflow:hidden;height:100vh;width:100vw;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
+#intro{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle,#330b22,#080105);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+h1{font-size:25px;color:#ffb6c1;margin-bottom:12px;text-shadow:0 0 15px rgba(255,105,180,.5)}
+p{font-size:16px;color:#f3d1dc;margin-bottom:30px;line-height:1.5}
+button.start{background:linear-gradient(135deg,#ff4d94,#ff1a75);color:#fff;border:0;padding:16px 36px;font-size:18px;font-weight:700;border-radius:50px;box-shadow:0 0 25px #ff1a75;cursor:pointer;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.top{position:fixed;top:22px;text-align:center;width:100%;pointer-events:none;z-index:20}
+.top h2{font-size:19px;color:#ffb6c1;text-shadow:0 0 10px rgba(255,105,180,.6)}
 .top span{font-size:13px;color:#e0a9ba}
-.w{position:absolute;font-size:12px;font-weight:700;color:#ff7eb3;text-shadow:0 0 8px #ff69b4;white-space:nowrap;cursor:pointer}
-#pop{position:fixed;bottom:65px;background:rgba(45,10,30,.92);border:1px solid #ff69b4;padding:10px 20px;border-radius:16px;text-align:center;display:none;z-index:50}
-.hint{position:fixed;bottom:20px;font-size:12px;color:#ffb6c1aa;display:flex;align-items:center;gap:12px;z-index:20}
-#mbtn{background:rgba(255,255,255,.12);border:1px solid #ff69b488;color:#ffb6c1;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer}
+
+/* Фото в центре сердца */
+.photo-wrap{position:fixed;width:116px;height:116px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#ff69b4,#ff1a75,#ffb6c1);box-shadow:0 0 30px rgba(255,26,117,.85);z-index:15;pointer-events:none;transform:translateY(14px);animation:heartbeat 2.4s infinite}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+@keyframes heartbeat{0%,100%{transform:translateY(14px) scale(1)}50%{transform:translateY(14px) scale(1.06)}}
+
+/* Слова вокруг сердца */
+.w{position:absolute;font-size:11px;font-weight:700;color:#ff85b8;text-shadow:0 0 8px #ff1a75;white-space:nowrap;cursor:pointer}
+
+/* Летающие фоновые сердечки */
+.fh{position:fixed;bottom:-30px;color:#ff4d94;pointer-events:none;z-index:2;animation:fly linear forwards;opacity:.75;text-shadow:0 0 8px #ff1a75}
+@keyframes fly{0%{transform:translateY(0) scale(.8) rotate(0deg);opacity:.85}100%{transform:translateY(-110vh) scale(1.3) rotate(25deg);opacity:0}}
+
+#pop{position:fixed;bottom:68px;background:rgba(45,10,30,.92);border:1px solid #ff69b4;padding:10px 22px;border-radius:18px;text-align:center;display:none;z-index:50;box-shadow:0 0 20px rgba(255,26,117,.4)}
+.hint{position:fixed;bottom:20px;font-size:12px;color:#ffb6c1bb;display:flex;align-items:center;gap:12px;z-index:25}
+#mbtn{background:rgba(255,255,255,.14);border:1px solid #ff69b488;color:#ffb6c1;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="intro">
   <h1>Для самой лучшей мамы Гульмиры ✨</h1>
   <p>От дочки Адемы.<br>Спасибо, что ты у меня есть! ❤️</p>
-  <button class="start" onclick="go()">Открыть признание 🎵</button>
+  <button class="start" onclick="go()">Открыть признание ❤️</button>
 </div>
-<div class="top"><h2>Маме Гульмире от дочки Адемы ❤️</h2><span>Спасибо, что ты у меня есть</span></div>
+
+<div class="top">
+  <h2>Маме Гульмире от дочки Адемы ❤️</h2>
+  <span>Спасибо, что ты у меня есть</span>
+</div>
+
+<div class="photo-wrap">
+  <img src="mama.jpg" alt="Мама" onerror="this.parentElement.style.display='none'">
+</div>
+
 <div id="box"></div>
-<div id="pop"><div id="pt" style="font-size:18px;font-weight:700;color:#ff85b3"></div><div id="pl" style="font-size:11px;color:#d8a7b1"></div></div>
-<div class="hint"><span>Коснись любого слова</span><button id="mbtn" onclick="tog()">🔊 Звук</button></div>
-<audio id="bgm" loop preload="auto" playsinline src="https://pixabay.com"></audio>
+
+<div id="pop">
+  <div id="pt" style="font-size:18px;font-weight:700;color:#ff85b3"></div>
+  <div id="pl" style="font-size:11px;color:#d8a7b1;margin-top:2px"></div>
+</div>
+
+<div class="hint">
+  <span>Коснись любого слова</span>
+  <button id="mbtn" onclick="tog()">🔊 Звук</button>
+</div>
+
 <script>
-const list=[["Я люблю тебя","Русский"],["Мен сени сүйөм","Кыргызский"],["I love you","Английский"],["Мен сені жақсы көремін","Казахский"],["Men seni sevaman","Узбекский"],["Je t'aime","Французский"],["Te amo","Испанский"],["Ti amo","Итальянский"],["Ich liebe dich","Немецкий"],["Seni seviyorum","Турецкий"],["사랑해","Корейский"],["愛してる","Японский"],["我爱你","Китайский"],["أحبك","Арабский"],["Eu te amo","Португальский"],["Kocham Cię","Польский"],["Miluji tě","Чешский"],["Jag älskar dig","Шведский"],["Ik hou van jou","Нидерландский"],["Te iubesc","Румынский"],["Szeretlek","Венгерский"],["Обичам те","Болгарский"],["Volim te","Сербский"],["Я тебе кохаю","Украинский"],["მიყვარხარ","Грузинский"],["Ես քեզ սիրում եմ","Армянский"],["Mən səni sevirəm","Азербайджанский"],["Ман туро дӯст медорам","Таджикский"],["Я тебя люблю","Татарский"],["Minä rakastan sinua","Финский"]];
-const box=document.getElementById('box'),pop=document.getElementById('pop'),bgm=document.getElementById('bgm'),els=[];
+const list=[
+  ["Я люблю тебя","Русский"],["Мен сени сүйөм","Кыргызский"],["I love you","Английский"],
+  ["Мен сені жақсы көремін","Казахский"],["Men seni sevaman","Узбекский"],["Je t'aime","Французский"],
+  ["Te amo","Испанский"],["Ti amo","Итальянский"],["Ich liebe dich","Немецкий"],
+  ["Seni seviyorum","Турецкий"],["사랑해","Корейский"],["愛してる","Японский"],
+  ["我爱你","Китайский"],["أحبك","Арабский"],["Σ' αγαπώ","Греческий"],
+  ["Eu te amo","Португальский"],["Kocham Cię","Польский"],["Miluji tě","Чешский"],
+  ["Jag älskar dig","Шведский"],["Ik hou van jou","Нидерландский"],["Te iubesc","Румынский"],
+  ["Szeretlek","Венгерский"],["Обичам те","Болгарский"],["Volim te","Сербский"],
+  ["Я тебе кохаю","Украинский"],["Я цябе кахаю","Белорусский"],["მიყვარხარ","Грузинский"],
+  ["Ես քեզ սիրում եմ","Армянский"],["Mən səni sevirəm","Азербайджанский"],["Ман туро дӯст медорам","Таджикский"],
+  ["Я тебя люблю","Татарский"],["Minä rakastan sinua","Финский"],["Jeg elsker deg","Норвежский"],
+  ["Jeg elsker dig","Датский"],["Ég elska þig","Исландский"],["Ma armastan sind","Эстонский"],
+  ["Es tevi mīlu","Латышский"],["Aš tave myliu","Литовский"],["Mahal kita","Филиппинский"],
+  ["Aku cinta kamu","Индонезийский"],["Saya cinta awak","Малайский"],["Anh yêu em","Вьетнамский"],
+  ["ฉันรักคุณ","Тайский"],["मैं तुमसे प्यार करता हूँ","Хинди"],["אני אוהב אותך","Иврит"],
+  ["دوستت دارم","Персидский"],["Ljubim te","Словенский"],["Volim te","Хорватский"],
+  ["Ľúbim ťa","Словацкий"],["Të dua","Албанский"]
+];
+
+const box=document.getElementById('box'),pop=document.getElementById('pop'),els=[];
 list.forEach((x)=>{
-  const d=document.createElement('div');d.className='w';d.textContent=x[0];
-  d.onclick=()=>{document.getElementById('pt').textContent=x[0];document.getElementById('pl').textContent=x[1];pop.style.display='block';setTimeout(()=>pop.style.display='none',2000)};
+  const d=document.createElement('div');d.className='w';d.textContent='❤️ '+x[0];
+  d.onclick=()=>{
+    document.getElementById('pt').textContent=x[0];
+    document.getElementById('pl').textContent=x[1];
+    pop.style.display='block';
+    clearTimeout(window.ptm);
+    window.ptm=setTimeout(()=>pop.style.display='none',2200);
+  };
   box.appendChild(d);els.push(d);
 });
+
 let a=0;
 function loop(){
-  a+=0.015;const s=Math.min(window.innerWidth,window.innerHeight)/40;
+  a+=0.014;const s=Math.min(window.innerWidth,window.innerHeight)/38;
   els.forEach((d,i)=>{
-    const t=i/els.length*6.283,hx=16*Math.pow(Math.sin(t),3),hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
-    const x=hx*Math.cos(a),z=hx*Math.sin(a),p=35/(35+z);
-    d.style.transform='translate('+(x*s*p)+'px,'+(hy*s*p+15)+'px) scale('+p+')';
-    d.style.opacity=Math.max(.25,p);
+    const t=i/els.length*6.283;
+    const hx=16*Math.pow(Math.sin(t),3);
+    const hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+    const x=hx*Math.cos(a),z=hx*Math.sin(a),p=36/(36+z);
+    d.style.transform='translate('+(x*s*p)+'px,'+(hy*s*p+14)+'px) scale('+p+')';
+    d.style.opacity=Math.max(.22,p);
+    d.style.zIndex=z<0?20:5;
   });
   requestAnimationFrame(loop);
 }
 loop();
+
+// Летающие сердечки на фоне
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='fh';
+  h.textContent=['❤️','💖','💕','💗'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*95+'vw';
+  h.style.fontSize=(12+Math.random()*16)+'px';
+  h.style.animationDuration=(4+Math.random()*4)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},450);
+
+// Мелодия припева "Я тебя люблю"
+let ctx,timer,step=0,muted=false;
+const song=[
+  [329.63,0.4,164.81],[392.00,0.4,0],[440.00,0.4,0],[493.88,0.8,0],
+  [440.00,0.4,130.81],[392.00,0.4,0],[329.63,0.8,0],
+  [293.66,0.4,146.83],[349.23,0.4,0],[392.00,0.4,0],[440.00,0.8,0],
+  [392.00,0.4,196.00],[349.23,0.4,0],[329.63,0.8,0],
+  [329.63,0.4,164.81],[392.00,0.4,0],[440.00,0.4,0],[523.25,0.8,0],
+  [493.88,0.4,130.81],[440.00,0.4,0],[392.00,0.8,0],
+  [349.23,0.4,146.83],[329.63,0.4,0],[293.66,0.4,0],[329.63,1.2,164.81]
+];
+
+function playPiano(freq,dur,vol){
+  if(!ctx||muted||!freq)return;
+  const now=ctx.currentTime;
+  const osc1=ctx.createOscillator(),osc2=ctx.createOscillator(),gain=ctx.createGain();
+  osc1.type='triangle';osc2.type='sine';
+  osc1.frequency.setValueAtTime(freq,now);
+  osc2.frequency.setValueAtTime(freq*2,now);
+  const g2=ctx.createGain();g2.gain.value=0.15;
+  gain.gain.setValueAtTime(0.001,now);
+  gain.gain.linearRampToValueAtTime(vol,now+0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+dur+0.6);
+  osc1.connect(gain);osc2.connect(g2);g2.connect(gain);
+  gain.connect(ctx.destination);
+  osc1.start(now);osc2.start(now);
+  osc1.stop(now+dur+0.7);osc2.stop(now+dur+0.7);
+}
+
+function nextNote(){
+  if(muted)return;
+  const [note,dur,bass]=song[step%song.length];
+  playPiano(note,dur,0.22);
+  if(bass)playPiano(bass,1.8,0.14);
+  step++;
+  timer=setTimeout(nextNote,dur*1000);
+}
+
 function go(){
   document.getElementById('intro').style.display='none';
-  bgm.volume=0.7;
-  bgm.play().catch(()=>{});
+  const AC=window.AudioContext||window.webkitAudioContext;
+  ctx=new AC();
+  if(ctx.state==='suspended')ctx.resume();
+  nextNote();
 }
+
 function tog(){
-  if(bgm.paused){bgm.play();document.getElementById('mbtn').textContent='🔊 Звук';}
-  else{bgm.pause();document.getElementById('mbtn').textContent='🔇 Без звука';}
+  muted=!muted;
+  document.getElementById('mbtn').textContent=muted?'🔇 Без звука':'🔊 Звук';
+  if(!muted){if(ctx&&ctx.state==='suspended')ctx.resume();clearTimeout(timer);nextNote();}
+  else{clearTimeout(timer);}
 }
 </script>
 </body>
